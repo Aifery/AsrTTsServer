@@ -32,7 +32,7 @@ class ASREngine:
                 tokens=settings.ASR_TOKENS,  # 指向 tokens.txt
                 language="auto",             # 自动检测中英文
                 use_itn=True,                # 开启逆文本归一化
-                num_threads=2,               # 线程数
+                num_threads=settings.THREADS_NUM,  # 线程数
                 debug=False                  # 调试模式
             )
             

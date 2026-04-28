@@ -37,8 +37,10 @@ class TTSEngine:
             noise_scale_w=0.8,
             length_scale=1.0 / settings.TTS_SPEED,
         )
-        model_cfg = sherpa_onnx.OfflineTtsModelConfig(vits=vits_cfg, num_threads=2)
-        tts_cfg = sherpa_onnx.OfflineTtsConfig(model=model_cfg, max_num_sentences=1)
+        model_cfg = sherpa_onnx.OfflineTtsModelConfig(vits=vits_cfg, num_threads=settings.THREADS_NUM)
+        tts_cfg = sherpa_onnx.OfflineTtsConfig(model=model_cfg,
+                                               rule_fsts="/models/tts/number.fst,/models/tts/date.fst",
+                                               max_num_sentences=1)
         self._tts = sherpa_onnx.OfflineTts(tts_cfg)
         self._initialized = True
         logger.info(f"TTS 模型加载完成，采样率: {self._tts.sample_rate}")
