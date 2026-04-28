@@ -1,0 +1,43 @@
+version: "3.9"
+
+services:
+  voice-service:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: asr-tts-service:202601
+    container_name: asr-tts-service
+    restart: unless-stopped
+    ports:
+      - "18011:8000"
+    volumes:
+      # 模型文件挂载（镜像内不含模型，离线环境直接拷贝到宿主机此目录即可）
+      - ./models/tts:/models/tts:ro
+      - ./models/asr:/models/asr:ro
+    environment:
+      # TTS 模型路径（与 volume 挂载路径一致）
+      - TTS_MODEL=/models/tts/model.onnx
+      - TTS_LEXICON=/models/tts/lexicon.txt
+      - TTS_TOKENS=/models/tts/tokens.txt
+      - TTS_SAMPLE_RATE=44100
+      - TTS_SPEED=1.0
+      # ASR 模型路径
+      - ASR_MODEL=/models/asr/model.onnx
+      - ASR_TOKENS=/models/asr/tokens.txt
+      # 日志级别
+      - LOG_LEVEL=info
+    # CPU 资源限制
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: "1.5G"
+        reservations:
+          cpus: "0.5"
+          memory: "512M"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s

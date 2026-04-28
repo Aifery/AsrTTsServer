@@ -1,0 +1,16 @@
+# sherpa-onnx CPU-only 版本（无需 PyTorch，体积小）
+sherpa-onnx==1.12.40
+
+# Web 框架
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+websockets==13.0
+python-multipart==0.0.9
+
+# 音频处理
+numpy==1.26.4
+soundfile==0.12.1
+
+# 工具
+pydantic==2.8.2
+pydantic-settings==2.4.0
