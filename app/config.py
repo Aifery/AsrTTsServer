@@ -27,7 +27,7 @@ class Settings(BaseSettings):
 
     # ── 服务配置 ─────────────────────────────────────────────────────────────
     LOG_LEVEL: str = "info"
-    THREADS_NUM: int = 4
+    THREADS_NUM: int = 8
 
     class Config:
         env_file = ".env"

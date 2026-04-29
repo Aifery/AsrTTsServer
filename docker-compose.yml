@@ -26,15 +26,6 @@ services:
       - ASR_TOKENS=/models/asr/tokens.txt
       # 日志级别
       - LOG_LEVEL=info
-    # CPU 资源限制
-    deploy:
-      resources:
-        limits:
-          cpus: "2.0"
-          memory: "1.5G"
-        reservations:
-          cpus: "0.5"
-          memory: "512M"
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
       interval: 30s
